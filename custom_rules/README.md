@@ -20,12 +20,13 @@ Pohjasäännöt (`SKILL.md`, `references/kielioppi.md`, `references/patterns.md`
 
 ## Sääntöhierarkia
 
-1. **Kielioppi ja oikeinkirjoitus** (pohja, `references/kielioppi.md`) — aina voimassa, ei ohitettavissa
-2. **AI-patternit** (pohja, `references/patterns.md`) — aina voimassa
-3. **Omat säännöt** (`custom_rules/`) — tyylivalinnat ja projektikohtaiset reunaehdot
-4. **Käyttäjän istuntokohtaiset ohjeet** — ylin prioriteetti, voivat väliaikaisesti ohittaa omat säännöt
+1. **Käyttäjän istuntokohtaiset ohjeet** — määrittävät tehtävän ja tarkoitukselliset poikkeamat
+2. **Kielioppi ja oikeinkirjoitus** (pohja, `references/kielioppi.md`) — muutoin aina voimassa; älä korjaa tarkkaa lainausta, koodia tai suojattua nimeä
+3. **Omat säännöt** (`custom_rules/`) — voivat ohittaa pohjaskillin tyylisuosituksia ja patternisääntöjä
+4. **AI-patternit** (pohja, `references/patterns.md`) — oletusarvoiset tyyliohjeet
+5. **Omat referenssit** (`custom_references/`) — konsultoitava taustamateriaali
 
-Jos `custom_rules/`-sääntö on ristiriidassa kieliopin kanssa, Suomettaja kysyy käyttäjältä miten toimia.
+Jos `custom_rules/`-sääntö on ristiriidassa kieliopin kanssa eikä kyse ole tietoisesta poikkeamasta, Suomettaja kysyy käyttäjältä miten toimia.
 
 ## Esimerkkitiedostoja
 

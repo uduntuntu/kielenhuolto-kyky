@@ -1,16 +1,20 @@
 # Suomettaja — Finnish Language Editing Skill for Claude Code
 
-A Claude Code skill that improves Finnish text quality. Removes AI-generated patterns, enforces grammar rules from Kielitoimiston ohjepankki, and naturalizes robotic-sounding content into authentic Finnish voice.
+A Claude Code skill that improves Finnish text quality. It identifies recurring AI-writing patterns, applies grammar guidance from Kielitoimiston ohjepankki, and makes the minimum effective edit while preserving the writer's own voice.
 
 ---
 
 ## Mitä se tekee
 
-**Luonnollistaminen** — Tunnistaa ja poistaa AI-generoidun tekstin tunnusmerkit (26 patternia). Tekee tekstistä sellaista, jonka suomalainen ihminen olisi voinut kirjoittaa.
+**Luonnollistaminen** — Tunnistaa ja korjaa 31 mekaanista kirjoituspatternia. Säilyttää kirjoittajan oman sanaston, rytmin, rekisterin ja hyödyllisen rosoisuuden.
 
 **Kielenhuolto** — Tarkistaa oikeinkirjoituksen, kieliopin ja pilkutuksen Kielitoimiston ohjepankin sääntöjen mukaisesti.
 
-### Tunnistettavat AI-patternit (26 kpl)
+**Havaintotila** — Nimeää tekstissä esiintyvät patternit, lainaa kohdan ja kertoo korjaussuunnan kirjoittamatta tekstiä uudelleen tai arvaamatta, kirjoittiko sen tekoäly.
+
+**Itsearviointi** — Tarkistaa ennen palautusta, ettei muokkaus lisännyt väitteitä, lähteitä, mielipiteitä tai muuta alkuperäisestä puuttuvaa sisältöä.
+
+### Tunnistettavat AI-patternit (31 kpl)
 
 Suomenkieliset patternit:
 - Passiivin ylikäyttö
@@ -30,7 +34,11 @@ Universaalit patternit (suomeksi):
 - Mielistelevä sävy ("Hyvä kysymys!")
 - Täytesanat ("On syytä huomata, että...")
 - Geneerinen lopetus ("Tulevaisuus näyttää valoisalta")
-- Ja 11 muuta — ks. [references/patterns.md](references/patterns.md)
+- Näennäiset oivallukset ("Tässä on asia, jonka useimmat missaavat")
+- Dramaattiset kaksoispisteet ("Paras osa: se oppii")
+- Pintapuoliset tulkintalisät ("mikä korostaa yrityksen sitoutumista")
+- Teatraalinen rytmi ("Ratkaisu? Parempi data.")
+- Ja muut patternit — ks. [references/patterns.md](references/patterns.md)
 
 ### Kielioppisäännöt
 
@@ -64,6 +72,7 @@ Skill aktivoituu automaattisesti seuraavassa Claude Code -sessiossa.
      references/
        kielioppi.md
        patterns.md
+       eval.md
      custom_references/    # valinnainen: omat lisäreferenssit
      custom_rules/         # valinnainen: omat lisäsäännöt
    ```
@@ -75,7 +84,8 @@ Skill aktivoituu automaattisesti seuraavassa Claude Code -sessiossa.
 Skill triggeröityy automaattisesti kun:
 - Kirjoitat tai muokkaat suomenkielistä tekstiä
 - Pyydät "humanisoimaan", "oikolukemaan" tai "parantamaan" suomea
-- Teksti kuulostaa robottimaaiselta tai käyttää anglismeja
+- Pyydät tunnistamaan mekaanisia tai tekoälymäisiä kirjoituspatterneja ilman muokkausta
+- Teksti kuulostaa robottimaiselta tai käyttää anglismeja
 
 Voit myös kutsua sitä suoraan:
 
@@ -87,13 +97,17 @@ Suometa tämä teksti: [teksti]
 Oikolue ja luonnollista: [teksti]
 ```
 
+```
+Tunnista tästä AI-tyyliset patternit, mutta älä kirjoita tekstiä uudelleen: [teksti]
+```
+
 ### Esimerkki
 
 **Ennen:**
-> Tämä on erittäin merkittävä kehitysaskel, joka tulee vaikuttamaan laajasti alan tulevaisuuteen. On syytä huomata, että kyseinen innovaatio tarjoaa lukuisia mahdollisuuksia eri sidosryhmille. Haasteista huolimatta tulevaisuus näyttää valoisalta.
+> Sovelluksen uusi hakutoiminto edustaa merkittävää kehitysaskelta, joka vaikuttaa olennaisesti käyttäjien päivittäiseen työskentelyyn. On tärkeää huomata, että toiminnon avulla käyttäjät voivat löytää vanhat luonnokset poistumatta sovelluksesta.
 
 **Jälkeen:**
-> Iso juttu alalle. En ole varma mihin tämä lopulta johtaa, mutta hyötyjiä on — varsinkin ne jotka ovat odottaneet tällaista jo vuosia.
+> Uudella haulla löydät vanhat luonnokset poistumatta sovelluksesta.
 
 ---
 
@@ -103,8 +117,9 @@ Oikolue ja luonnollista: [teksti]
 suomettaja/
   SKILL.md                  # Pääskilli: rooli, prosessi, säännöt
   references/
-    patterns.md             # Kaikki 26 AI-patternia esimerkkeineen
+    patterns.md             # Kaikki 31 AI-patternia esimerkkeineen
     kielioppi.md            # Kielitoimiston ohjepankin säännöt
+    eval.md                 # Muokkauksen ja havaintoraportin itsearviointi
   custom_references/        # Omat lisäreferenssit (brändin ääni, sanastot)
     README.md
   custom_rules/             # Omat lisäsäännöt (kielletyt sanat, termit)
@@ -117,7 +132,7 @@ suomettaja/
 
 ## Mukautukset
 
-Voit laajentaa Suomettajaa omilla tiedostoilla ilman että pohjaskilliä muokataan. Kaksi kansiota:
+Voit laajentaa Suomettajaa omilla tiedostoilla, ilman että pohjaskilliä muokataan. Kaksi kansiota:
 
 - **`custom_references/`** — kuvaileva taustamateriaali: brändin ääni, sanastot, hyvät esimerkit, kohdeyleisön kuvaus
 - **`custom_rules/`** — käskevät direktiivit: kielletyt sanat, pakolliset termit, projektikohtaiset tyylivalinnat
@@ -132,7 +147,7 @@ custom_rules/
   kielletyt_sanat.md   # "ratkaisu", "innovatiivinen", "helppo"
 ```
 
-**Sääntöhierarkia:** Kielioppi ja oikeinkirjoitus (`references/`) ovat aina voimassa. Omat säännöt (`custom_rules/`) voivat tiukentaa tyylivalintoja mutta eivät ohittaa kielioppisääntöjä.
+**Sääntöhierarkia:** Käyttäjän istuntokohtaiset ohjeet määrittävät tehtävän ja tarkoitukselliset poikkeamat. Kielioppi ja oikeinkirjoitus (`references/kielioppi.md`) ovat muutoin voimassa. Omat säännöt (`custom_rules/`) voivat ohittaa pohjaskillin tyylisuosituksia ja patternisääntöjä mutta eivät tuottaa tahattomia kielioppivirheitä.
 
 Tarkemmat ohjeet ja esimerkit: [`custom_references/README.md`](custom_references/README.md) ja [`custom_rules/README.md`](custom_rules/README.md).
 
@@ -142,10 +157,11 @@ Tarkemmat ohjeet ja esimerkit: [`custom_references/README.md`](custom_references
 
 ## Lähteet
 
-Skill yhdistää kaksi MIT-lisensoitua avoimen lähdekoodin projektia:
+Skill hyödyntää kolmea MIT-lisensoitua avoimen lähdekoodin projektia:
 
-- **[Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer)** — 26 AI-patternia ja suomalaisen kirjoittajaäänen kuvaus
+- **[Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer)** — suomenkieliset patternit ja kirjoittajaäänen periaatteet
 - **[akunikkola/suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill)** — Kielitoimiston ohjepankkiin perustuva kielioppiohjeistus
+- **[petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)** — havainto- ja muokkaustilat, kirjoittajan äänen säilyttäminen ja itsearviointi
 
 Kielioppisäännöt perustuvat:
 - [Kielitoimiston ohjepankki](https://kielitoimistonohjepankki.fi/)

@@ -106,17 +106,25 @@ Kun rinnastuskonjunktiolla (ja, tai, sekä) alkavalla lauseella on edeltävän p
 
 ### 2.2 Pilkku pää- ja sivulauseen välissä
 
-Päälauseen ja sivulauseen väliin tulee AINA pilkku:
+Pää- ja sivulause erotetaan tavallisesti pilkulla:
 - "Ministeri totesi, että asia on loppuun käsitelty."
 - "Jos ääniä ei kerry tarpeeksi, päätöstä ei voi tehdä."
 - "Hän kysyi, tulenko ajoissa."
 
+Poikkeuksia:
+
+- Hyvin lyhyessä pää- ja sivulauseen yhdistelmässä pilkku voi olla valinnainen: "Toivon että tulet." ~ "Toivon, että tulet."
+- Moniosaisissa konjunktioilmauksissa, kuten "silloin kun", "niin että" ja "samalla kun", lauseraja ja pilkun paikka voivat vaihdella painotuksen mukaan.
+- Rinnasteisten sivulauseiden väliin ei tule pilkkua, kun niitä yhdistää esimerkiksi "ja" tai "tai": "Varmista, että laitteessa on virta ja että se on oikeassa valikossa."
+
 ### 2.3 Pilkku ja konjunktiot
 
-- **että, jos, kun, koska, vaikka, jotta** → edelle tulee aina pilkku (sivulauseen aloittavat alistuskonjunktiot)
-- **mutta, vaan** → edelle tulee aina pilkku
-- **sillä** → edelle tulee pilkku (rinnastava konjunktio)
-- **ja, tai, sekä** → pilkku vain jos molemmat lauseet ovat rakenteeltaan kokonaisia
+Pilkku merkitsee lauseiden rajaa, ei yksittäistä sanaa. Konjunktio auttaa tunnistamaan rajan, mutta sen edelle ei tule pilkkua automaattisesti kaikissa yhteyksissä.
+
+- **että, jos, kun, koska, vaikka, jotta** → pää- ja sivulause erotetaan tavallisesti pilkulla; huomioi yllä mainitut poikkeukset
+- **mutta, vaan, sillä** → pilkku, kun konjunktio yhdistää lauseita; pelkkien lauseenjäsenten välissä pilkkua ei aina käytetä
+- **ja, tai, sekä** → pilkku, jos konjunktio yhdistää rakenteeltaan kokonaisia lauseita, joilla ei ole yhteistä jäsentä
+- Rinnasteiset sivulauseet → ei pilkkua niiden väliin, kun niitä yhdistää **ja** tai **tai**
 
 ### 2.4 Pilkku ja relatiivilauseet (joka, mikä)
 
@@ -166,7 +174,7 @@ Suomessa kirjoitetaan pienellä:
 ### 3.3 Erityistapauksia
 
 - Lakien ja asetusten nimet pienellä: perustuslaki, kuntalaki
-- Juhlapyhät isolla: Joulu, Juhannus, Pääsiäinen (HUOM: tästä on vaihtelua; arkisissa yhteyksissä myös pienellä)
+- Juhla- ja merkkipäivien nimet pienellä, elleivät ne ala erisnimellä: joulu, juhannus, pääsiäinen, itsenäisyyspäivä; mutta Kalevalan päivä, Suomen lipun päivä
 - Taideteosten nimet: ensimmäinen sana isolla, muut pienellä: Seitsemän veljestä
 
 ---
@@ -279,13 +287,14 @@ Huom. Passiivia EI pidä käyttää liiallisesti, varsinkaan virkatekstissä —
 
 ### 8.1 Lainausmerkit
 
-Suomessa käytetään:
-- Ensisijaisesti: "lainaus" (ala- ja yläpuoliset kaksoisheittomerkit)
-- Toissijaisesti (lainauksen sisällä): 'lainaus lainauksen sisällä'
+Julkaistavassa suomenkielisessä tekstissä käytetään ensisijaisesti kaarevia kokolainausmerkkejä, jotka ovat samanmuotoiset lainauksen alussa ja lopussa:
 
-EI käytetä:
-- Kulmikkaita lainausmerkkejä »näin» (ruotsin malli)
-- Suoria tikkuheittomerkkejä "näin" (englannin malli) — näitä tosin käytetään yleisesti digitaalisissa teksteissä
+- ”lainaus”
+- ”Hän sanoi: ’Tulen huomenna.’”
+
+Lainauksen sisällä käytetään kaarevia puolilainausmerkkejä: ’lainaus lainauksen sisällä’.
+
+Kirjoissa ja lehdissä voidaan käyttää myös kulmalainausmerkkejä: »lainaus». Suorat lainausmerkit `"lainaus"` ovat tavallisia koodissa, raakatekstissä ja digitaalisissa ympäristöissä, jotka eivät tue typografisia merkkejä. Älä tulkitse kaarevia lainausmerkkejä AI-patterniksi.
 
 ### 8.2 Ajatusviiva vs. yhdysviiva (toisto painotukseksi)
 

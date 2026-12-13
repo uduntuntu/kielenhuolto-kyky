@@ -22,6 +22,15 @@ preserving meaning and register.
 
 ---
 
+## Toimintatilat
+
+- Kielenhuolto: luonnollistaminen ja kielen tarkistus.
+- Luonnollistaminen tai oikoluku erikseen.
+- Patternien tunnistus ilman muokkausta tai päätelmiä tekstin kirjoittajasta.
+- Kääntäminen suomeksi vain käyttäjän nimenomaisesta pyynnöstä.
+
+Lopputulos arvioidaan `references/eval.md`-tiedoston avulla.
+
 ## Esimerkkejä
 
 **#4 Puuttuvat partikkelit**
@@ -50,6 +59,7 @@ kielenhuolto-kyky/
   references/
     kielioppi.md
     patterns.md
+    eval.md
   custom_references/    # valinnainen
   custom_rules/         # valinnainen
 ```
@@ -76,8 +86,26 @@ Lisää `.md`-tiedostoja kansioihin ilman että pohjatiedostoja muokataan:
 - **`custom_references/`** – taustatietoa (brändin ääni, sanasto,
   kohdeyleisö)
 
+**Sääntöhierarkia:** Käyttäjän ohjeet, kielioppi ja oikeinkirjoitus, omat säännöt, patternit ja omat referenssit. Käyttäjän pyytämät tarkoitukselliset poikkeamat sallitaan.
+
 Tarkemmat ohjeet: [`custom_references/README.md`](custom_references/README.md)
 ja [`custom_rules/README.md`](custom_rules/README.md).
+
+---
+
+## Lähteet
+
+Skill hyödyntää seuraavia MIT-lisensoituja projekteja:
+
+- **[janneikola/suomettaja-skill](https://github.com/janneikola/suomettaja-skill)** — forkattu pohjaskill
+- **[Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer)** — suomenkieliset patternit ja kirjoittajaäänen periaatteet
+- **[akunikkola/suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill)** — Kielitoimiston ohjepankkiin perustuva kielioppiohjeistus
+- **[petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)** — havainto- ja muokkaustilat, kirjoittajan äänen säilyttäminen ja itsearviointi
+
+Kielioppisäännöt perustuvat:
+- [Kielitoimiston ohjepankki](https://kielitoimistonohjepankki.fi/)
+- [Kielitoimiston sanakirja](https://www.kielitoimistonsanakirja.fi/)
+- [Iso suomen kielioppi](https://kaino.kotus.fi/visk/etusivu.php)
 
 ---
 
@@ -91,18 +119,3 @@ MIT – ks. [LICENSE](LICENSE)
 
 `references/patterns.md` ja `references/kielioppi.md` ovat kuratoituja
 tiedostoja – ne eivät päivity automaattisesti upstream-projektien mukana.
-
-Upstream-lähteet on liitetty Git-submoduleina `upstream/`-hakemistoon.
-Kun upstream-projekteissa tapahtuu muutoksia, ne voi tarkistaa ja siirtää
-paikallisiin referensseihin merge-skriptillä:
-
-```bash
-# Päivitä submodulet
-git submodule update --remote
-
-# Tarkista ja yhdistä muutokset (vaatii Pythonin)
-pip install -r scripts/requirements.txt
-python scripts/merge-upstream-references.py
-```
-
-Älä muokkaa `upstream/`-hakemiston tiedostoja suoraan.

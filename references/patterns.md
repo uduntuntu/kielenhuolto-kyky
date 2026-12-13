@@ -1,6 +1,8 @@
-# Finnish Humanizer: Täysi patternilista
+# Kielenhuolto-kyky: Täysi patternilista
 
-Kaikki 28 AI-patternia esimerkkeineen. Kanoninen lähde — SKILL.md viittaa tähän tiedostoon.
+Kaikki 32 AI-patternia esimerkkeineen. Kanoninen lähde — SKILL.md viittaa tähän tiedostoon.
+
+Lähteet: [Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer) (MIT) ja [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) (MIT). Patternit on sovitettu suomen kieleen. Yksittäinen patterni ei todista, että tekstin on kirjoittanut tekoäly.
 
 ## Sisällysluettelo
 
@@ -17,13 +19,13 @@ Kaikki 28 AI-patternia esimerkkeineen. Kanoninen lähde — SKILL.md viittaa tä
   - [10. Virkakielisyys väärässä kontekstissa](#10-virkakielisyys-väärässä-kontekstissa)
   - [11. Astevaihtelun välttely](#11-astevaihtelun-välttely)
   - [12. Liiallinen kohteliaisuus](#12-liiallinen-kohteliaisuus)
-- [Universaalit AI-patternit suomeksi (13–28)](#universaalit-ai-patternit-suomeksi)
+- [Universaalit AI-patternit suomeksi (13–32)](#universaalit-ai-patternit-suomeksi)
   - [13. Merkittävyyden liioittelu](#13-merkittävyyden-liioittelu)
   - [14. Mainosmainen kieli](#14-mainosmainen-kieli)
   - [15. Mielistelevä sävy](#15-mielistelevä-sävy)
   - [16. Liiallinen varautuminen](#16-liiallinen-varautuminen)
   - [17. Täytesanat ja -lauseet](#17-täytesanat-ja--lauseet)
-  - [18. Geneerinen lopetus](#18-geneerinen-lopetus)
+  - [18. Geneerinen, toistava tai teennäisen syvällinen lopetus](#18-geneerinen-toistava-tai-teennäisen-syvällinen-lopetus)
   - [19. Epämääräiset viittaukset](#19-epämääräiset-viittaukset)
   - [20. "Haasteista huolimatta" -kaava](#20-haasteista-huolimatta--kaava)
   - [21. Kolmen sääntö ja synonyymikierto](#21-kolmen-sääntö-ja-synonyymikierto)
@@ -32,8 +34,12 @@ Kaikki 28 AI-patternia esimerkkeineen. Kanoninen lähde — SKILL.md viittaa tä
   - [24. Negatiivinen rinnastus](#24-negatiivinen-rinnastus)
   - [25. Keinotekoiset skaalaviittaukset](#25-keinotekoiset-skaalaviittaukset)
   - [26. Tietokatkos-vastuuvapauslausekkeet](#26-tietokatkos-vastuuvapauslausekkeet)
-  - [27. Tasainen rytmi (LLM-prosa)](#27-tasainen-rytmi-llm-prosa)
-  - [28. Kontrastiivinen kieltorakenne](#28-kontrastiivinen-kieltorakenne)
+  - [27. Kontrastiivinen kieltorakenne](#27-kontrastiivinen-kieltorakenne)
+  - [28. Näennäinen oivallus](#28-näennäinen-oivallus)
+  - [29. Dramaattinen kaksoispiste](#29-dramaattinen-kaksoispiste)
+  - [30. Pintapuolinen tulkintalisä](#30-pintapuolinen-tulkintalisä)
+  - [31. Teatraalinen rytmi](#31-teatraalinen-rytmi)
+  - [32. Tasainen rytmi (LLM-prosa)](#32-tasainen-rytmi-llm-prosa)
 - [Tyylimerkinnät](#tyylimerkinnät)
 - [Täysimittainen esimerkki](#täysimittainen-esimerkki)
 
@@ -73,17 +79,17 @@ Jälkeen: Työkalu parantaa tuottavuuttasi.
 
 ### 4. Puuttuvat partikkelit
 
-AI ei käytä partikkeleita (-han/-hän, -pa/-pä, kyllä, vaan, nyt, sit) koska ne ovat epämuodollisia. Suomessa ne ovat normaalia kirjoituskieltä.
+AI voi silottaa keskustelevasta tekstistä partikkelit (-han/-hän, -pa/-pä, kyllä), vaikka ne ilmaisevat asennetta ja suhdetta lukijaan. Partikkeleita ei kuitenkaan lisätä mekaanisesti viralliseen tai neutraaliin tekstiin.
 
-Ennen: Tämä on totta. Kyse on kuitenkin siitä, että tilanne on monimutkainen.
-Jälkeen: Onhan se totta. Tilanne on vaan monimutkainen.
+Ennen (keskusteleva teksti): Tämä on totta. Tilanne on kuitenkin monimutkainen.
+Jälkeen: Onhan se totta. Tilanne on silti monimutkainen.
 
-Ennen: Kokeile tätä. Se toimii hyvin.
+Ennen (keskusteleva teksti): Kokeile tätä. Se toimii hyvin.
 Jälkeen: Kokeilepa tätä. Kyllä se toimii.
 
 ### 5. Käännösrakenteet
 
-AI tuottaa suomea joka noudattaa englannin sanajärjestystä ja rakenteita. Tuloksena on teknisesti oikeaa mutta luonnotonta kieltä.
+AI tuottaa suomea, joka noudattaa englannin sanajärjestystä ja rakenteita. Tuloksena on teknisesti oikeaa mutta luonnotonta kieltä.
 
 Ennen: Tämän lisäksi, on tärkeää huomioida se tosiasia, että markkinat ovat muuttuneet.
 Jälkeen: Markkinatkin ovat muuttuneet.
@@ -93,7 +99,7 @@ Jälkeen: Juuri tämä tekee asiasta kiinnostavan.
 
 ### 6. Genetiiviketjut
 
-Peräkkäiset genetiivimuodot kasautuvat kun AI yrittää ilmaista monimutkaisia suhteita yhdessä rakenteessa.
+Peräkkäiset genetiivimuodot kasautuvat, kun AI yrittää ilmaista monimutkaisia suhteita yhdessä rakenteessa.
 
 Ennen: Tuotteen laadun parantamisen mahdollisuuksien arvioinnin tulokset osoittavat kehityspotentiaalia.
 Jälkeen: Arvioimme miten tuotteen laatua voisi parantaa. Kehityspotentiaalia löytyi.
@@ -130,7 +136,7 @@ Jälkeen: Raportti perustuu asiakkaille lähetetyn kyselyn tuloksiin.
 
 ### 10. Virkakielisyys väärässä kontekstissa
 
-AI käyttää virallista kieltä tilanteissa joissa se ei sovi. "Kyseinen" ja "edellä mainittu" kuuluvat lakitekstiin, eivät blogikirjoitukseen.
+AI käyttää virallista kieltä tilanteissa, joissa se ei sovi. "Kyseinen" ja "edellä mainittu" kuuluvat lakitekstiin, eivät blogikirjoitukseen.
 
 Ennen: Kyseinen tuote soveltuu erinomaisesti edellä mainittujen käyttötapausten toteuttamiseen.
 Jälkeen: Tuote toimii hyvin näihin tarkoituksiin.
@@ -140,7 +146,7 @@ Jälkeen: Kirjaudu ensin sisään, niin pääset käyttämään toimintoa.
 
 ### 11. Astevaihtelun välttely
 
-AI saattaa välttää sanoja joissa astevaihtelu tuottaa vieraannäköisiä muotoja. Ei systemaattinen virhe vaan taipumus valita "turvallisempia" sanoja.
+AI saattaa välttää sanoja, joissa astevaihtelu tuottaa vieraannäköisiä muotoja. Kyse ei ole systemaattisesta virheestä vaan taipumuksesta valita "turvallisempia" sanoja.
 
 Tunnistus: Teksti käyttää toistuvasti samoja helppoja sanoja ja välttelee esim. muotoja kuten "luvun" (luku), "halvempi" (halpa), "leveämpi" (leveä).
 
@@ -192,24 +198,35 @@ Jälkeen: Lähestymistapa todennäköisesti parantaa tuloksia.
 
 ### 17. Täytesanat ja -lauseet
 
-AI aloittaa tai täyttää kappaleita fraaseilla jotka eivät lisää sisältöä, kuten "On syytä huomata", "Tässä yhteydessä on tärkeää" ja "Kuten aiemmin mainittiin".
+AI aloittaa tai täyttää kappaleita fraaseilla, jotka eivät lisää sisältöä, kuten "On syytä huomata", "Tässä yhteydessä on tärkeää" ja "Kuten aiemmin mainittiin".
 
 Ennen: On syytä huomata, että tässä yhteydessä on tärkeää ymmärtää alustan arkkitehtuuri ennen käyttöönottoa.
 Jälkeen: Ymmärrä alustan arkkitehtuuri ennen käyttöönottoa.
 
-### 18. Geneerinen lopetus
+### 18. Geneerinen, toistava tai teennäisen syvällinen lopetus
 
-AI päättää tekstin tyhjällä optimismilla, kuten "tulevaisuus näyttää valoisalta", "jatkaa kehittymistään" tai "avaa uusia mahdollisuuksia".
+AI päättää tekstin usein jollakin kolmesta tavasta:
+
+- tyhjä optimismi: "tulevaisuus näyttää valoisalta"
+- yhteenveto, joka toistaa juuri luetun: "Yhteenvetona voidaan todeta..."
+- aforismi, metafora tai "mikrofonin pudotus", joka yrittää tehdä lopusta syvällisen
+
+Lopeta viimeiseen konkreettiseen havaintoon, tekstissä jo olevaan johtopäätökseen tai seuraavaan toimeen. Älä keksi uutta metaforaa, mielipidettä tai toimintakehotusta vain saadaksesi tekstiin loppunostatuksen.
 
 Ennen: Tulevaisuus näyttää valoisalta ja ala jatkaa kehittymistään, avaten uusia mahdollisuuksia kaikille toimijoille.
-Jälkeen: [Poista kokonaan tai korvaa konkreettisella ennusteella]
+Jälkeen: [Poista, jos tekstissä ei ole konkreettista loppupäätelmää.]
+
+Ennen: Lopulta kyse ei ole teknologiasta, vaan rohkeudesta astua tulevaisuuteen.
+Jälkeen: [Poista teennäinen loppunostatus ja päätä edelliseen konkreettiseen kohtaan.]
 
 ### 19. Epämääräiset viittaukset
 
 AI viittaa auktoriteetteihin nimeämättä niitä, kuten "asiantuntijoiden mukaan", "tutkimukset osoittavat" tai "alan johtavat toimijat".
 
-Ennen: Tutkimukset osoittavat, että asiantuntijoiden mukaan tämä on alan paras käytäntö.
-Jälkeen: [Nimeä lähde] tai poista väite.
+Ennen: Tutkimukset osoittavat, että tämä on alan paras käytäntö.
+Jälkeen: [Nimeä lähde, jos se on lähdeaineistossa. Muuten merkitse lähdetarve tai poista väite.]
+
+Älä koskaan keksi raporttia, tutkimusta, vuotta, organisaatiota tai sitaattia epämääräisen viittauksen tilalle.
 
 ### 20. "Haasteista huolimatta" -kaava
 
@@ -227,6 +244,8 @@ Jälkeen: Ratkaisu on tehokas. Se parantaa prosesseja.
 
 Ennen: Alusta yhdistää, integroi ja kokoaa yhteen eri tietolähteet.
 Jälkeen: Alusta yhdistää eri tietolähteet.
+
+Tarkista samalla robottimainen symmetria: toistuuko jokaisessa kappaleessa sama virkejärjestys tai sama kolmen kohdan rakenne? Vaihda rakennetta vain, jos se selkeyttää tekstiä. Älä lisää vaihtelua koristelun vuoksi.
 
 ### 22. Partisiippirakenteet
 
@@ -278,17 +297,7 @@ Jälkeen: Markkinatilanne on muuttunut viime vuosina.
 Ennen: Saatavilla olevien tietojen perusteella voidaan todeta, että kehitys on ollut positiivista.
 Jälkeen: Kehitys on ollut positiivista.
 
-### 27. Tasainen rytmi (LLM-prosa)
-
-AI tuottaa metronomimaisesti tasapainoisia lauserakenteita: sama rytminen kaava toistuu virkkeestä toiseen. Tyypillinen rakenne: pitkä johdanto + abstrakti substantiivi + selittävä loppu. Yhdistelmä kolmesta muusta patternista (#13 merkittävyyden liioittelu, #17 täytesanat, #21 retorinen symmetria) — mutta niiden yhtäaikainen esiintyminen tekee rytmistä tunnistettavaa jo ensimmäisestä kappaleesta.
-
-Ennen: Nykyaikainen ohjelmistokehitys on merkittävä ja keskeinen osa digitaalista transformaatiota. On syytä huomata, että alan kehitys on ollut erittäin nopeaa viime vuosina. Me näemme, että uudet teknologiat, innovatiiviset työkalut ja tehokkaat menetelmät ovat muuttaneet tapaa, jolla ohjelmistoja suunnitellaan, kehitetään ja ylläpidetään.
-Jälkeen: Ohjelmistokehitys on muuttunut nopeasti. Uudet työkalut ovat muuttaneet tapaa tehdä työtä. Kaikki ei kuitenkaan ole vielä selvää.
-
-Ennen: Asiakaspalvelu on keskeinen ja tärkeä osa yrityksen toimintaa. On huomattava, että laadukas palvelu luo merkittävän pohjan pitkäaikaisille asiakassuhteille. Voidaan todeta, että panostaminen asiakaspalveluun, henkilöstön kouluttamiseen ja prosessien kehittämiseen tuottaa tuloksia pitkällä aikavälillä.
-Jälkeen: Asiakaspalvelu ratkaisee. Hyvä palvelu pitää asiakkaat — ja se näkyy tuloksessa.
-
-### 28. Kontrastiivinen kieltorakenne
+### 27. Kontrastiivinen kieltorakenne
 
 AI käyttää korostuskeinona "ei X, vaan Y" -rakennetta tai sen variaatioita: kahdella erillisellä lauseella ("Tämä ei ole X. Se on Y.") tai jatkuvalla ("Kyse ei ole X:stä, kyse on Y:stä."). Englanniksi sama pattern on "It's not X. It's Y." Tämä on yksi tunnistetuimmista AI-tunnusmerkeistä erityisesti markkinoinnissa, opetussisällöissä ja LinkedIn-postauksissa.
 
@@ -320,6 +329,76 @@ Jälkeen: Olennaisinta on ajattelun haastaminen.
 Ennen: Tämä ei ole pelkkä työkalu. Se on koko liiketoiminnan perusta.
 Jälkeen: Työkalusta on tullut koko liiketoiminnan perusta.
 
+### 28. Näennäinen oivallus
+
+AI rakentaa väitteen eteen asetelman, jossa kirjoittaja esiintyy ainoana asian ymmärtävänä asiantuntijana. Tunnusmerkkejä ovat esimerkiksi:
+
+- "Tässä on asia, jonka useimmat missaavat."
+- "Mitä kukaan ei kerro..."
+- "Tämä on kohta, jonka kaikki ohittavat."
+- "Yksi asia muuttaa kaiken."
+
+Poista kehystys ja anna väitteen seistä omilla jaloillaan. Säilytä johdanto vain, jos se kertoo todellisen havainnon, kokemuksen tai rajauksen.
+
+Ennen: Tässä on asia, jonka useimmat missaavat: jakelu ratkaisee tuotteen menestyksen.
+Jälkeen: Jakelu ratkaisee tuotteen menestyksen.
+
+### 29. Dramaattinen kaksoispiste
+
+AI käyttää kaksoispistettä keinotekoisena paljastuksena: lyhyt nimilauseke, kaksoispiste ja dramaattinen väite. Kaksoispiste itsessään ei ole virhe; sitä käytetään luetteloissa, selityksissä, lainauksissa ja otsikkomaisissa ilmauksissa.
+
+Ennen: Paras osa: järjestelmä oppii jokaisesta korjauksesta.
+Jälkeen: Järjestelmä oppii jokaisesta korjauksesta.
+
+Ennen: Ratkaiseva yksityiskohta: erillinen agentti tarkistaa vastauksen.
+Jälkeen: Erillinen agentti tarkistaa vastauksen.
+
+### 30. Pintapuolinen tulkintalisä
+
+AI lisää tosiasian perään näennäisen analyysin, joka ei kerro mekanismia tai seurausta. Suomenkielisiä tunnusmerkkejä ovat:
+
+- "mikä korostaa yrityksen sitoutumista..."
+- "mikä osoittaa asian merkityksen..."
+- "heijastaen alan laajempaa muutosta"
+- "osoittaen tiimin omistautumisen"
+
+Poista tulkintalisä tai korvaa se lähdetekstissä jo olevalla konkreettisella vaikutuksella. Älä keksi vaikutusta.
+
+Ennen: Päivitys lisää tiedostohaun, mikä korostaa tiimin sitoutumista parempiin työnkulkuihin.
+Jälkeen: Päivitys lisää tiedostohaun.
+
+Ennen: Hakutoiminto löytää vanhat luonnokset ilman sovelluksen vaihtamista, mikä osoittaa tuotteen käyttäjälähtöisyyden.
+Jälkeen: Hakutoiminto löytää vanhat luonnokset ilman sovelluksen vaihtamista.
+
+### 31. Teatraalinen rytmi
+
+AI yrittää tehdä tekstistä iskevää katkomalla sen pinoksi lyhyitä fragmentteja, kielteisiä luetteloita tai itse vastattuja kysymyksiä. Yksittäinen fragmentti voi kuulua kirjoittajan ääneen. Pattern syntyy, kun rakennetta toistetaan tehokeinona ilman sisällöllistä syytä.
+
+Tunnistus:
+
+- "Ratkaisu? Parempi data."
+- "Ei selityksiä. Ei tekosyitä. Pelkkiä tuloksia."
+- "Siinä se. Koko juttu."
+- useita peräkkäisiä kappaleita, joissa jokainen sisältää yhden samanmuotoisen iskulauseen
+
+Ennen: Ratkaisu? Parempi data.
+Jälkeen: Ratkaisu on parempi data.
+
+Ennen: Ei selityksiä. Ei tekosyitä. Pelkkiä tuloksia.
+Jälkeen: Tulokset ratkaisevat.
+
+Säilytä katkonainen rytmi, jos se on selvästi kirjoittajan omaa tyyliä ja palvelee tekstin tarkoitusta.
+
+### 32. Tasainen rytmi (LLM-prosa)
+
+AI tuottaa metronomimaisesti tasapainoisia lauserakenteita: sama rytminen kaava toistuu virkkeestä toiseen. Tyypillinen rakenne: pitkä johdanto + abstrakti substantiivi + selittävä loppu. Yhdistelmä kolmesta muusta patternista (#13 merkittävyyden liioittelu, #17 täytesanat, #21 retorinen symmetria) — mutta niiden yhtäaikainen esiintyminen tekee rytmistä tunnistettavaa jo ensimmäisestä kappaleesta.
+
+Ennen: Nykyaikainen ohjelmistokehitys on merkittävä ja keskeinen osa digitaalista transformaatiota. On syytä huomata, että alan kehitys on ollut erittäin nopeaa viime vuosina. Me näemme, että uudet teknologiat, innovatiiviset työkalut ja tehokkaat menetelmät ovat muuttaneet tapaa, jolla ohjelmistoja suunnitellaan, kehitetään ja ylläpidetään.
+Jälkeen: Ohjelmistokehitys on muuttunut nopeasti. Uudet työkalut ovat muuttaneet tapaa tehdä työtä. Kaikki ei kuitenkaan ole vielä selvää.
+
+Ennen: Asiakaspalvelu on keskeinen ja tärkeä osa yrityksen toimintaa. On huomattava, että laadukas palvelu luo merkittävän pohjan pitkäaikaisille asiakassuhteille. Voidaan todeta, että panostaminen asiakaspalveluun, henkilöstön kouluttamiseen ja prosessien kehittämiseen tuottaa tuloksia pitkällä aikavälillä.
+Jälkeen: Asiakaspalvelu ratkaisee. Hyvä palvelu pitää asiakkaat — ja se näkyy tuloksessa.
+
 ---
 
 ## Tyylimerkinnät
@@ -328,8 +407,9 @@ Nämä eivät ole patterneita vaan muotoiluvalintoja joita AI suosii:
 
 - **Lihavoinnin ylikäyttö.** AI lihavoi jokaisen avainsanan. Lihavoi vain se mikä oikeasti vaatii huomiota.
 - **Emojit.** Poista ellei konteksti ole selvästi epämuodollinen (some, chat).
-- **"Otsikko:" -listaus.** AI kirjoittaa "**Hyöty:** parempi suorituskyky" kun voisi sanoa "Suorituskyky paranee".
-- **Kaarevat lainausmerkit.** AI (erit. ChatGPT) käyttää typografisia \u201clainausmerkkejä\u201d suorien "lainausmerkkien" sijaan. Suomessa käytetään suoria lainausmerkkejä.
+- **"Otsikko:" -listaus.** AI kirjoittaa "**Hyöty:** parempi suorituskyky", kun voisi sanoa "Suorituskyky paranee".
+- **Mikro-otsikot ja turhat luettelot.** Älä lisää väliotsikkoa yhden tai kahden lyhyen virkkeen ylle. Älä muuta kahta tavallista virkettä luetteloksi vain visuaalisen rytmin vuoksi.
+- **Lainausmerkit.** Julkaistavassa suomenkielisessä tekstissä ensisijaiset kokolainausmerkit ovat ”tällaiset”. Säilytä suorat lainausmerkit koodissa, raakatekstissä tai alustalla, joka ei tue typografisia merkkejä.
 - **Em-dash (—) ajatusviivana.** Suomessa ajatusviiva on lyhyt `–` välilyönneillä (SFS 4175). AI käyttää amerikkalaista pitkää viivaa `—` koska koulutusdatassa painottuu englanti. Korvaa `—` merkillä `–` tai käytä pistettä, pilkkua tai kaksoispistettä.
 
 ---
@@ -348,11 +428,13 @@ Nämä eivät ole patterneita vaan muotoiluvalintoja joita AI suosii:
 
 ### Jälkeen (luonnollistettu)
 
-> Ohjelmistokehitys on muuttunut nopeasti. Uudet työkalut ja menetelmät ovat muokanneet koko alaa: suunnittelusta ylläpitoon.
+> Ohjelmistokehitys on muuttunut nopeasti. Uudet työkalut ja menetelmät ovat muuttaneet ohjelmistojen suunnittelua, kehitystä ja ylläpitoa.
 >
-> Ketterät menetelmät ovat yleistyneet syystä. Tiimit reagoivat nopeammin muuttuviin vaatimuksiin. Esimerkiksi State of Agile -raportin (2024) mukaan ketterää käyttävät organisaatiot raportoivat parempaa asiakastyytyväisyyttä ja laatua.
+> Ketterät menetelmät ovat yleistyneet. Niiden avulla tiimit voivat reagoida nopeammin muuttuviin vaatimuksiin.
 >
-> Tekoäly muuttaa alaa sekin, mutta miten ja kuinka nopeasti, sitä ei vielä tiedä.
+> Tekoäly muuttaa ohjelmistokehitystä.
+
+**Lähdehuomio:** Alkuperäisen tekstin väite paremmasta asiakastyytyväisyydestä, tuottavuudesta ja laadusta tarvitsee nimetyn lähteen. Väite poistettiin esimerkistä, koska lähdettä ei ollut annettu.
 
 ### Tehdyt muutokset
 
@@ -368,9 +450,9 @@ Nämä eivät ole patterneita vaan muotoiluvalintoja joita AI suosii:
 | 10 | Virkakielisyys | "Kyseisten menetelmien avulla" → poistettu |
 | 13 | Merkittävyyden liioittelu | "merkittävä ja keskeinen" → poistettu |
 | 17 | Täytesanat | "On syytä huomata, että" → poistettu |
-| 18 | Geneerinen lopetus | "Tulevaisuus näyttää valoisalta" → rehellinen epävarmuus |
-| 19 | Epämääräiset viittaukset | "Tutkimukset osoittavat" → nimetty lähde |
+| 18 | Geneerinen lopetus | "Tulevaisuus näyttää valoisalta" → poistettu |
+| 19 | Epämääräiset viittaukset | Lähteetön "Tutkimukset osoittavat" -väite poistettu ja lähdetarve merkitty |
 | 20 | "Haasteista huolimatta" | Poistettu kaava, haasteet jätetty auki |
 | 21 | Kolmen sääntö | Kolmen ryhmät karsittu |
-| 27 | Tasainen rytmi | Monotoninen lauserakenne rikottu, rytmi vaihtelee |
-| 28 | Kontrastiivinen kieltorakenne | Kieltolause poistettu, positiivinen väite suoraan |
+| 32 | Tasainen rytmi | Monotoninen lauserakenne rikottu, rytmi vaihtelee |
+| 27 | Kontrastiivinen kieltorakenne | Kieltolause poistettu, positiivinen väite suoraan |

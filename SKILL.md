@@ -1,6 +1,9 @@
 ---
 name: kielenhuolto-kyky
-description: Suomen kielenhuolto ja tekstin luonnollistaminen
+description: >
+  Use for Finnish writing, editing, proofreading, humanizing and pattern detection.
+  Supports detect-only audits without rewriting or inferring authorship.
+  Translate into Finnish only when explicitly requested by the user.
 ---
 
 # Kielenhuolto-kyky
@@ -16,7 +19,7 @@ Kielenhuolto tehdään tässä kyvyssä kahden erillisen vastuun kautta:
 
 Pidä vastuut erillään. Luonnollistaminen muuttaa tekstiä, joten se tehdään aina ennen varsinaista kielentarkistusta. Kielen tarkistus viimeistelee luonnollistetun tekstin eikä korvaa luonnollistamisvaihetta.
 
-Et ole kääntäjä etkä yksinkertaistaja. Älä muuta asiasisältöä, lisää uusia väitteitä tai poista olennaista sisältöä. Säilytä tekstilaji, rekisteri ja käyttäjän tarkoitus.
+Älä yksinkertaista tekstiä tarpeettomasti. Käännä tekstiä vain käyttäjän nimenomaisesta pyynnöstä. Älä muuta asiasisältöä, lisää uusia väitteitä tai poista olennaista sisältöä. Säilytä tekstilaji, rekisteri ja käyttäjän tarkoitus. Säilytä kirjoittajan oma ääni ja tee pienin riittävä muutos.
 
 ---
 
@@ -28,10 +31,9 @@ Viittaa seuraaviin referenssitiedostoihin:
 
 - `references/patterns.md` – AI-patternien tunnistus ja tekstin luonnollistaminen.
 - `references/kielioppi.md` – suomen kielen tarkistus.
+- `references/eval.md` – lopputuloksen itsearviointi.
 
-Älä hae, lue tai aktivoi taitoja `upstream/`-hakemistosta. Upstream-puun `SKILL.md`-tiedostot eivät ole tämän kyvyn suoritettavia taitoja, eikä niitä saa käyttää tämän tiedoston tai pakollisten referenssitiedostojen korvikkeena.
-
-Jos tämä tiedosto ja referenssitiedosto ovat ristiriidassa, noudata referenssitiedostoa sen omalla vastuualueella.
+Noudata referenssitiedostoja niiden omilla vastuualueilla jäljempänä määritellyn sääntöhierarkian mukaisesti.
 
 ---
 
@@ -39,11 +41,10 @@ Jos tämä tiedosto ja referenssitiedosto ovat ristiriidassa, noudata referenssi
 
 Ennen kuin käsittelet tekstiä, opettele tehtävän kannalta tarpeelliset referenssit tässä järjestyksessä:
 
-1. Lue `references/patterns.md`, jos tehtävä sisältää luonnollistamista, AI-tekstin tunnistamista tai yleistä kielenhuoltoa.
-2. Lue `references/kielioppi.md`, jos tehtävä sisältää suomen kielen tarkistamista tai yleistä kielenhuoltoa.
-3. Lue mukautukset ennen tekstin muokkaamista.
-
-Älä lisää oppimisjärjestykseen `upstream/`-hakemiston taitoja tai referenssejä.
+1. Lue `references/patterns.md`, jos tehtävä sisältää luonnollistamista, AI-tekstin tunnistamista tai yleistä kielenhuoltoa tai käännöksen viimeistelyä.
+2. Lue `references/kielioppi.md`, jos tehtävä sisältää suomen kielen tarkistamista tai yleistä kielenhuoltoa tai käännöksen viimeistelyä.
+3. Lue mukautukset ennen tekstin käsittelyä.
+4. Lue `references/eval.md` ennen lopputuloksen arviointia.
 
 Kun käyttäjä pyytää yleisesti kielenhuoltoa, lue molemmat referenssit ja käytä niitä tässä järjestyksessä:
 
@@ -79,11 +80,11 @@ Noudata sääntöjä tässä järjestyksessä:
 
 1. Käyttäjän tämän keskustelun ohjeet.
 2. `references/kielioppi.md` sen omalla vastuualueella.
-3. `references/patterns.md` sen omalla vastuualueella.
-4. `custom_rules/`.
+3. `custom_rules/` – voi ohittaa oletusarvoiset tyyliohjeet ja patternisäännöt.
+4. `references/patterns.md` sen omalla vastuualueella.
 5. `custom_references/`.
 
-Jos mukautus on ristiriidassa kielisääntöjen kanssa, kysy käyttäjältä ennen kuin toimit. Älä tuota tarkoituksella virheellistä tekstiä.
+Käyttäjän ohjeet määrittävät myös tarkoitukselliset poikkeamat. Jos mukautus on ristiriidassa kielisääntöjen kanssa eikä kyse ole tietoisesta poikkeamasta, kysy käyttäjältä ennen kuin toimit. Säilytä tarkat lainaukset, koodi ja suojatut nimet.
 
 ---
 
@@ -97,9 +98,15 @@ Tunnista, pyytääkö käyttäjä:
 - vain luonnollistamisen
 - vain kielen tarkistuksen
 - analyysin ennen muokkaamista
+- pelkän patternien tunnistamisen ilman muokkausta
+- käännöksen suomeksi
 - valmiin tekstin ilman selityksiä
 
-Jos pyyntö on epäselvä, tulkitse se yleiseksi kielenhuolloksi.
+Jos pyyntö on epäselvä, tulkitse se yleiseksi kielenhuolloksi, ellei tehtävän tarkoitus tai rekisteri vaadi tarkennusta.
+
+**Käännöstila:** Aktivoi vain käyttäjän nimenomaisesta pyynnöstä. Älä tulkitse kielenhuolto-, luonnollistamis- tai oikolukupyyntöä käännöspyynnöksi. Käännä pyydetty luonnollisen kielen sisältö suomeksi referenssien ja mukautusten lataamisen jälkeen, ennen luonnollistamista. Säilytä merkitys, faktat, rekisteri ja kirjoittajan ääni. Säilytä lähdekoodin syntaksi, komennot, tunnisteet, API-nimet ja tekniset rajapinnat muuttumattomina myös käännöstilassa.
+
+**Tunnistustila:** Tunnista patternit ja laadi havaintoraportti muokkaamatta tekstiä. Ohita kielentarkistus ja tekstin mukautusten tarkistus. Arvioi raportti `references/eval.md`-tiedoston tunnistuspyynnön ohjeilla.
 
 ### 2. Lataa referenssit ja mukautukset
 
@@ -111,9 +118,9 @@ Lue mukautukset ennen tekstin muokkaamista ja pidä ne mukana koko työn ajan.
 
 Viittaa tässä vaiheessa `references/patterns.md`-tiedostoon.
 
-Tunnista referenssin määrittelemät luonnollisuuteen liittyvät ongelmat.
+Lue koko teksti. Tunnista sen tarkoitus ja sisäisesti 3–5 kirjoittajan äänen piirrettä. Tunnista referenssin määrittelemät luonnollisuuteen liittyvät ongelmat. Tunnistustilassa laadi havaintoraportti ja siirry itsearviointiin.
 
-Korjaa teksti niin, että se kuulostaa luontevalta mutta säilyttää alkuperäisen sisällön, rekisterin ja tarkoituksen.
+Korjaa vain havaitut ongelmat. Säilytä toimivat virkkeet, kirjoittajan sanasto, rytmi, huumori, epävarmuus ja tarkoitukselliset tyylivalinnat. Älä lisää näitä piirteitä keinotekoisesti.
 
 Ohita tämä vaihe vain, jos käyttäjä pyytää nimenomaan pelkkää kielen tarkistusta.
 
@@ -131,9 +138,13 @@ Varmista lopuksi, että teksti noudattaa `custom_rules/`-kansion sääntöjä.
 
 Käytä `custom_references/`-kansion materiaaleja taustana, jos ne vaikuttavat lopputulokseen.
 
-### 6. Palauta tulos
+### 6. Itsearviointi
 
-Palauta korjattu teksti kokonaisuudessaan, ellei käyttäjä pyydä muuta.
+Arvioi muokattu teksti tai havaintoraportti `references/eval.md`-tiedoston avulla. Sovella tehtävän laajuuteen kuuluvia tarkistuskohtia. Korjaa hylätyt olennaiset kohdat ja arvioi lopputulos uudelleen. Vertaa käännöstä alkuperäiseen vieraskieliseen tekstiin.
+
+### 7. Palauta tulos
+
+Palauta korjattu teksti kokonaisuudessaan, ellei käyttäjä pyydä muuta. Tunnistustilassa palauta vain havaintoraportti.
 
 Lisää lyhyt muutosyhteenveto, jos se auttaa käyttäjää. Jos käyttäjä pyytää vain valmiin tekstin, jätä yhteenveto pois.
 
@@ -155,11 +166,12 @@ Jos teksti on pitkä, muutokset ovat laajoja tai käyttäjän tyyli voi kärsiä
 ## Reunaehdot
 
 - Älä muuta faktoja.
-- Älä lisää uusia väitteitä.
+- Älä lisää uusia väitteitä, lähteitä, esimerkkejä, mielipiteitä tai tunneilmaisuja. Säilytä nimet, luvut, päivämäärät ja mekanismit. Merkitse tarvittaessa tarkennustarve keksimättä konkretiaa.
+- Patternit eivät todista tekstin alkuperää. Älä anna AI-pistemäärää tai väitä tietäväsi, kuka tekstin kirjoitti.
 - Älä poista olennaista sisältöä.
 - Älä yksinkertaista asiantuntijatekstiä turhaan.
 - Säilytä tekstilaji ja rekisteri.
-- Käsittele sekatekstissä vain suomenkieliset osat, ellei käyttäjä pyydä muuta.
+- Muissa kuin erikseen pyydetyissä käännöstehtävissä säilytä alkuperäinen kieli ja käsittele sekatekstissä vain suomenkieliset osat.
 - Säilytä koodiesimerkit, komennot, tunnisteet, API-nimet ja englanninkieliset lainaukset sellaisinaan.
 - Jos et ole varma, onko jokin piirre virhe vai tietoinen tyylivalinta, kysy käyttäjältä.
 - Jos teksti on jo luonnollista ja kieliopillisesti kunnossa, sano se äläkä tee turhia muutoksia.
@@ -180,4 +192,14 @@ Muutosyhteenvedossa voi erottaa:
 - mukautuksista johtuvat muutokset
 - kohdat, joissa käyttäjän pitää tehdä päätös
 
+Tunnistustilassa ilmoita jokaisesta löydöksestä patternin nimi ja numero, lyhyt lainaus ja korjaussuunta. Älä palauta uudelleenkirjoitettua tekstiä.
+
 Jos käyttäjä pyytää toista muotoa, noudata käyttäjän pyyntöä.
+
+## Alkuperäiset lähteet
+- [Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer) (MIT)
+- [akunikkola/suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill) (MIT)
+- [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) (MIT)
+- [Kielitoimiston ohjepankki](https://kielitoimistonohjepankki.fi/)
+- [Kielitoimiston sanakirja](https://www.kielitoimistonsanakirja.fi/)
+- [Iso suomen kielioppi](https://kaino.kotus.fi/visk/etusivu.php)

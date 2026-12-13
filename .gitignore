@@ -16,3 +16,6 @@ custom_references/*
 !custom_references/README.md
 custom_rules/*
 !custom_rules/README.md
+
+# Rust build artifacts
+/scripts/target/

@@ -1,13 +1,13 @@
 # custom_references/
 
-Tähän kansioon voit lisätä omia **referenssitiedostoja**, jotka Kielenhuolto-kyky lukee automaattisesti osaksi kontekstiaan. Referenssit ovat kuvailevaa taustamateriaalia: brändin ääni, sanasto, hyvät esimerkkitekstit ja toimialasanakirjat.
+Tähän kansioon voit lisätä omia **referenssitiedostoja**, joita Kielenhuolto-kyky käyttää tehtävän tarpeen mukaan. Referenssit ovat kuvailevaa taustamateriaalia: brändin ääni, sanasto, hyvät esimerkkitekstit ja toimialasanakirjat.
 
-Pohjareferenssit (`references/patterns.md`, `references/kielioppi.md`) pysyvät aina voimassa. Tämä kansio **laajentaa** niitä.
+Omat referenssit täydentävät tehtävään valittua pohja-aineistoa. Ne ovat taustatietoa eivätkä itsessään ohita [SKILL.md](../SKILL.md#sääntöhierarkia)-tiedoston sääntöhierarkiaa.
 
 ## Mihin tätä käytetään
 
 - **Brändin ääni** – miten yrityksesi tai tuotteesi "kuulostaa" suomeksi
-- **Sanastot ja glossarit** – toimialan termistö, kielletyt tai suositellut sanat
+- **Sanastot ja glossarit** – toimialan termistö, termit ja suositellut sanat
 - **Esimerkkitekstit** – hyviä ja huonoja esimerkkejä omasta tuotannostasi
 - **Kohdeyleisö** – kenelle kirjoitat (asiantuntijat, kuluttajat, B2B)
 - **Tyylioppaat** – omat tai asiakkaan tyyliohjeet
@@ -16,7 +16,7 @@ Pohjareferenssit (`references/patterns.md`, `references/kielioppi.md`) pysyvät 
 
 1. Luo `.md`-tiedosto tähän kansioon (esim. `brandi_aani.md`, `sanasto.md`)
 2. Kirjoita sisältö luettavaan muotoon: otsikot, listat, esimerkit ennen/jälkeen
-3. Kielenhuolto-kyky lukee tiedoston automaattisesti seuraavassa käytössä
+3. Kielenhuolto-kyky käyttää tiedostoa, kun se liittyy käsiteltävään tekstiin
 
 ## Esimerkkitiedostoja
 
@@ -38,9 +38,9 @@ custom_references/
 - Käytämme me-muotoa, emme passiivia.
 - "Asiakas" ei "loppukäyttäjä".
 
-## Ei näitä sanoja
-- "ratkaisu" (liian epämääräinen) → kerro mikä se on
-- "innovatiivinen" → näytä, älä kerro
+## Vältettäviä ilmauksia
+- "ratkaisu" voi jäädä epämääräiseksi ilman asiayhteyttä
+- "innovatiivinen" ei yksin kerro, mikä on uutta
 ```
 
 ## Ero `custom_rules/`-kansioon

@@ -1,8 +1,8 @@
 # custom_rules/
 
-Tähän kansioon voit lisätä omia **sääntötiedostoja**, joita Kielenhuolto-kyky noudattaa automaattisesti. Säännöt ovat käskeviä direktiivejä: aina näin, ei koskaan noin, korvaa X sanalla Y.
+Tähän kansioon voit lisätä omia **sääntötiedostoja**, joita Kielenhuolto-kyky noudattaa niiden soveltamisalalla. Säännöt ovat käskeviä direktiivejä: aina näin, ei koskaan noin, korvaa X sanalla Y.
 
-Omat säännöt voivat ohittaa oletusarvoiset tyyliohjeet ja patternisäännöt. Kielioppi ja oikeinkirjoitus ovat muutoin voimassa, ellei käyttäjä pyydä tarkoituksellista poikkeamaa.
+Omat säännöt voivat ohittaa oletusarvoiset tyyliohjeet ja patternisäännöt. Tekstilajiin soveltuvat kielioppi- ja oikeinkirjoitussäännöt ovat muutoin voimassa, ellei tehtävä perustele tarkoituksellista poikkeamaa.
 
 ## Mihin tätä käytetään
 
@@ -16,17 +16,11 @@ Omat säännöt voivat ohittaa oletusarvoiset tyyliohjeet ja patternisäännöt.
 
 1. Luo `.md`-tiedosto tähän kansioon (esim. `kielletyt_sanat.md`, `brandin_termit.md`)
 2. Kirjoita säännöt selkeästi: mitä tehdä, mitä ei, miksi
-3. Kielenhuolto-kyky lukee tiedoston automaattisesti ja noudattaa sääntöjä korjausprosessin kaikissa vaiheissa
+3. Kielenhuolto-kyky lukee tehtävään soveltuvat säännöt ja noudattaa niitä koko työn ajan
 
 ## Sääntöhierarkia
 
-1. **Käyttäjän istuntokohtaiset ohjeet** — määrittävät tehtävän ja tarkoitukselliset poikkeamat
-2. **Kielioppi ja oikeinkirjoitus** (pohja, `references/kielioppi.md`) — muutoin aina voimassa; älä korjaa tarkkaa lainausta, koodia tai suojattua nimeä
-3. **Omat säännöt** (`custom_rules/`) — voivat ohittaa pohjaskillin tyylisuosituksia ja patternisääntöjä
-4. **AI-patternit** (pohja, `references/patterns.md`) — oletusarvoiset tyyliohjeet
-5. **Omat referenssit** (`custom_references/`) — konsultoitava taustamateriaali
-
-Jos `custom_rules/`-sääntö on ristiriidassa kieliopin kanssa eikä kyse ole tietoisesta poikkeamasta, Kielenhuolto-kyky kysyy käyttäjältä miten toimia.
+Noudata juuren [SKILL.md](../SKILL.md#sääntöhierarkia)-tiedoston sääntöhierarkiaa. Omat säännöt ohittavat oletusarvoiset tyylisuositukset ja patternisäännöt. Jos sääntö on ristiriidassa soveltuvan kielisäännön kanssa eikä tehtävä perustele tarkoituksellista poikkeamaa, Kielenhuolto-kyky kysyy käyttäjältä, miten toimia.
 
 ## Esimerkkitiedostoja
 

@@ -1,48 +1,36 @@
 # Kielenhuolto-kyky
 
-Suomen kielenhuolto AI-agenteille. Kyky tunnistaa robottimaisen tekstin
-piirteet ja korjaa ne – ensin luonnollistaa, sitten huoltaa kieliopin.
+Suomenkielisen tekstin tuottamiseen, luonnollistamiseen ja oikeakielisyyden tarkistamiseen tarkoitettu agenttikyky. Se yhdistää Janne Ikolan Suomettajan ja Aku Nikkolan suomi-finnish-skillin osa-alueet yhdeksi tehtäväkohtaisesti sovellettavaksi kokonaisuudeksi.
 
-Perustuu [Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer)-
-ja [akunikkola/suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill)
--projekteihin. Forkattu [janneikola/suomettaja-skill](https://github.com/janneikola/suomettaja-skill)
--reposta.
-
----
+Kyky säilyttää tekstin tarkoituksen, merkityksen ja kirjoittajan äänen. Sen määrittely ei riipu tietystä kielimallista tai agenttiympäristöstä.
 
 ## Brief introduction
 
-Kielenhuolto-kyky is an Agent Skill for improving Finnish text. It is
-based on Harri Sipola's [Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer),
-Aku Nikkola's [akunikkola/suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill),
-and is forked from Janne Ikola's [janneikola/suomettaja-skill](https://github.com/janneikola/suomettaja-skill).
-It combines Finnish proofreading and grammar guidance with Finnish
-Humanizer patterns that help remove robotic, AI-generated phrasing while
-preserving meaning and register.
+Kielenhuolto-kyky is a model-independent agent skill for Finnish writing, editing and proofreading. It combines Janne Ikola's approach to natural language, authorial voice and self-evaluation with Aku Nikkola's Finnish grammar and orthography guidance. References are consulted according to the task, genre and user instructions.
 
----
+## Arkkitehtuuri
+
+| Osa-alue | Vastuu |
+|---|---|
+| [Suomettaja](https://github.com/janneikola/suomettaja-skill), Janne Ikola | Luonnollistaminen, patternien tunnistus, kirjoittajan ääni ja itsearviointi |
+| [Suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill), Aku Nikkola | Kielioppi, oikeinkirjoitus ja aihekohtaiset kielireferenssit |
+| Kielenhuolto-kyky, Utu Hopiavuori | Tehtävän rajaus, työnkulku, sääntöhierarkia ja lähteiden yhteensovitus |
+
+[SKILL.md](SKILL.md) on yhteinen toiminnanohjaus. [Referenssien README](references/README.md) kuvaa aineistojen vastuut ja alkuperän. [Kielioppiaineiston README](references/kielioppi/README.md) ohjaa aihekohtaisten ohjeiden valintaa ja lähteiden yhteensovittamista.
 
 ## Toimintatilat
 
-- Kielenhuolto: luonnollistaminen ja kielen tarkistus.
-- Luonnollistaminen tai oikoluku erikseen.
-- Patternien tunnistus ilman muokkausta tai päätelmiä tekstin kirjoittajasta.
-- Kääntäminen suomeksi vain käyttäjän nimenomaisesta pyynnöstä.
+| Tehtävä | Mitä kyky tekee |
+|---|---|
+| Kielenhuolto | Luonnollistaa tekstin ja tarkistaa oikeakielisyyden |
+| Luonnollistaminen | Korjaa havaitut luonnollisuutta haittaavat piirteet |
+| Oikoluku | Tarkistaa oikeakielisyyden ja erottaa varsinaiset virheet tyylisuosituksista |
+| Kielikysymys | Selvittää kysymykseen soveltuvan säännön |
+| Patternien tunnistus | Raportoi havaitut patternit muokkaamatta tekstiä tai päättelemättä sen kirjoittajaa |
+| Uuden tekstin tuottaminen | Kirjoittaa pyydetyn sisällön ja tarkistaa sen kieliasun |
+| Käännös | Kääntää suomeksi ja viimeistelee käännöksen vain nimenomaisesta pyynnöstä |
 
-Lopputulos arvioidaan `references/eval.md`-tiedoston avulla.
-
-## Esimerkkejä
-
-**#4 Puuttuvat partikkelit**
-> Ennen: Tämä on totta. Kyse on kuitenkin siitä, että tilanne on monimutkainen.
-> Jälkeen: Onhan se totta. Tilanne on vaan monimutkainen.
-
-**#17 Täytesanat**
-> Ennen: On syytä huomata, että tässä yhteydessä on tärkeää ymmärtää
-> alustan arkkitehtuuri ennen käyttöönottoa.
-> Jälkeen: Ymmärrä alustan arkkitehtuuri ennen käyttöönottoa.
-
----
+Lopputulos arvioidaan [eval.md](references/eval.md)-tiedoston avulla tehtävän laajuuden mukaisesti. Hyväksytyt rinnakkaismuodot, tietoinen puhekielisyys ja tekstilajille ominainen tyyli voivat säilyä sellaisinaan. Sisällön eettinen arviointi tai ajanmukaisuuden arviointi tehdään erillisestä pyynnöstä.
 
 ## Asennus
 
@@ -51,71 +39,64 @@ git clone https://github.com/uduntuntu/kielenhuolto-kyky \
   <skills-hakemisto>/kielenhuolto-kyky
 ```
 
-Tarvittava rakenne:
+Asenna `SKILL.md` ja sen referenssit samaan hakemistorakenteeseen agenttiympäristön tukemalla tavalla. Kyvyn käyttämiseen ei tarvita erillisiä upstream-skillejä.
 
 ```
 kielenhuolto-kyky/
   SKILL.md
+  README.md
   references/
-    kielioppi.md
+    README.md
     patterns.md
     eval.md
+    kielioppi.md
+    kielioppi/
+      README.md
+      ydinsaannot.md
+      lauserakenne.md
+      luetelmat.md
+      merkinnat.md
+      sanojen-asu.md
+      taivutus.md
+      valimerkit.md
   custom_references/    # valinnainen
   custom_rules/         # valinnainen
+  agents/               # valinnaiset alustakohtaiset metadatat
 ```
-
----
 
 ## Päivitys
 
 ```bash
-cd <skills-hakemisto>/kielenhuolto-kyky && git pull
+cd <skills-hakemisto>/kielenhuolto-kyky
+git pull
 ```
 
-Omat tiedostot (`custom_rules/`, `custom_references/`) on suojattu
-`.gitignore`lla – `git pull` ei ylikirjoita niitä.
+Omat mukautustiedostot on oletuksena rajattu versionhallinnan ulkopuolelle `.gitignore`-tiedostossa. Hakemistojen README-tiedostot kuuluvat versionhallintaan.
 
----
+## Mukautukset ja sääntöhierarkia
 
-## Mukautukset
+Lisää omia Markdown-tiedostoja muuttamatta pohjareferenssejä:
 
-Lisää `.md`-tiedostoja kansioihin ilman että pohjatiedostoja muokataan:
+- [custom_rules/](custom_rules/README.md): käyttäjän ja projektin velvoittavat säännöt, kuten termit, kirjoitusasut ja tyylivalinnat.
+- [custom_references/](custom_references/README.md): kuvaileva tausta-aineisto, kuten sanastot, kohdeyleisö ja kirjoittajan äänen esimerkit.
 
-- **`custom_rules/`** – pakottavat tyylisäännöt (kielletyt sanat,
-  pakolliset termit, brändikirjoitusasut)
-- **`custom_references/`** – taustatietoa (brändin ääni, sanasto,
-  kohdeyleisö)
+Ohjeiden ensisijaisuus määräytyy [SKILL.md](SKILL.md):n mukaan. Käyttäjän tehtäväkohtaiset ohjeet ovat ensisijaisia. Tekstilajiin soveltuvat oikeakielisyyden säännöt ovat voimassa, ellei tehtävä perustele tarkoituksellista poikkeamaa. Mukautetut tyylisäännöt ohittavat oletusarvoiset tyylisuositukset ja patternit. Taustareferenssit auttavat tekemään valintoja.
 
-**Sääntöhierarkia:** Käyttäjän ohjeet, kielioppi ja oikeinkirjoitus, omat säännöt, patternit ja omat referenssit. Käyttäjän pyytämät tarkoitukselliset poikkeamat sallitaan.
+## Upstream-päivitykset
 
-Tarkemmat ohjeet: [`custom_references/README.md`](custom_references/README.md)
-ja [`custom_rules/README.md`](custom_rules/README.md).
+Projektin pohjana on Suomettaja. Suomi-finnish-skillin kielioppiaineistoa seurataan omana kokonaisuutenaan. [Referenssien lähdekartta](references/README.md#upstream-lähteiden-vastaavuudet) yhdistää upstream-tiedostot paikallisiin vastineisiin.
 
----
+Yhdistä upstream-päivitykset ensin niiden omiin aineistoihin. Katselmoi erikseen, tarvitseeko toiminnanohjausta, referenssien välistä vastuunjakoa tai paikallisia mukautuksia päivittää. Pidä upstream-aineistot, paikallinen integraatio ja alustakohtainen metadata erillään.
 
 ## Lähteet
 
-Skill hyödyntää seuraavia MIT-lisensoituja projekteja:
+- [janneikola/suomettaja-skill](https://github.com/janneikola/suomettaja-skill) (MIT)
+- [akunikkola/suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill) (MIT)
+- [Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer) (MIT), patternien lähde
+- [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) (MIT), patternien ja itsearvioinnin lähde
 
-- **[janneikola/suomettaja-skill](https://github.com/janneikola/suomettaja-skill)** — forkattu pohjaskill
-- **[Hakku/finnish-humanizer](https://github.com/Hakku/finnish-humanizer)** — suomenkieliset patternit ja kirjoittajaäänen periaatteet
-- **[akunikkola/suomi-finnish-skill](https://github.com/akunikkola/suomi-finnish-skill)** — Kielitoimiston ohjepankkiin perustuva kielioppiohjeistus
-- **[petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)** — havainto- ja muokkaustilat, kirjoittajan äänen säilyttäminen ja itsearviointi
-
-Kielioppisäännöt perustuvat:
-- [Kielitoimiston ohjepankki](https://kielitoimistonohjepankki.fi/)
-- [Kielitoimiston sanakirja](https://www.kielitoimistonsanakirja.fi/)
-- [Iso suomen kielioppi](https://kaino.kotus.fi/visk/etusivu.php)
-
----
+Kielioppiaineisto perustuu muun muassa [Kielitoimiston ohjepankkiin](https://kielitoimistonohjepankki.fi/), [Kielitoimiston sanakirjaan](https://www.kielitoimistonsanakirja.fi/) ja [Isoon suomen kielioppiin](https://kaino.kotus.fi/visk/etusivu.php).
 
 ## Lisenssi
 
-MIT – ks. [LICENSE](LICENSE)
-
----
-
-## Huomioita kehittäjille
-
-`references/patterns.md` ja `references/kielioppi.md` ovat kuratoituja
-tiedostoja – ne eivät päivity automaattisesti upstream-projektien mukana.
+MIT – ks. [LICENSE](LICENSE).

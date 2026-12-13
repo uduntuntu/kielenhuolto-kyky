@@ -1,5 +1,8 @@
 .DS_Store
 
+# Private / temporary storage
+.sensitive/
+
 # Local Python environments
 .venv/
 venv/
